@@ -51,7 +51,7 @@ On the DevBoard, the pin of the LED we will use is `17` (LED1).
 Here is the code:
 
 ```c
-const int LED = 17;
+const int LED{17};
 
 void setup() {
     pinMode(LED, OUTPUT);
