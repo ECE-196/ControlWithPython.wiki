@@ -46,12 +46,12 @@ So let's get started.
 
 We'll start simple, and just make a user controllable LED blink once per second. Before you begin, make sure that your Board is configured to the ESP32S3 Dev Module.
 
-On the IB, the pin of the LED we will use is `14`, refer to the [schematic](https://github.com/ECE-196/Imagination/blob/main/Imagination%20Board%20Sch.pdf) to see other pin definitions.
+On the DevBoard, the pin of the LED we will use is `14`, refer to the [schematic](https://github.com/ECE-196/Imagination/blob/main/Imagination%20Board%20Sch.pdf) to see other pin definitions.
 
 Here is the code:
 
 ```c
-const int LED = 14;
+const int LED = 17;
 
 void setup() {
     pinMode(LED, OUTPUT);
@@ -118,11 +118,11 @@ We use `.decode()` because `.readline()` returns `bytes` which can be _decoded_ 
 
 # Serial LED
 
-Ok, so we can blink an LED, and we can send bytes from the IB to our computer, but what about the other way 'round?
+Ok, so we can blink an LED, and we can send bytes from the DevBoard to our computer, but what about the other way 'round?
 
 In order to control the LED from our computer, we need to send messages the other way.
 
-To do this, we first set up _receiving_ bytes over serial on the IB:
+To do this, we first set up _receiving_ bytes over serial on the DevBoard:
 
 ## Interrupts
 
@@ -211,11 +211,11 @@ Validation is an important consideration when developing communication systems. 
 Let's create two more constants at the top of our file:
 
 ```c
-const int LED   = 14;
+const int LED{14};
 
 // add these
-const int S_OK  = 0xaa;
-const int S_ERR = 0xff;
+const int S_OK{0xaa};
+const int S_ERR{0xff};
 ```
 
 We can send back one of these depending on the validity of the received data.
@@ -485,7 +485,7 @@ def send_invalid(self):
     self.ser.write(bytes([0x10]))
 ```
 
-This is pretty great, but we haven't used the response from the IB yet, you'll notice clicking the _Send Invalid_ button does nothing.
+This is pretty great, but we haven't used the response from the DevBoard yet, you'll notice clicking the _Send Invalid_ button does nothing.
 
 We should standardize writing to the serial port by making one `write` function that all callbacks use.
 
@@ -495,7 +495,7 @@ First add this import for displaying an alert:
 from tkinter.messagebox import showerror
 ```
 
-Then define the same constants as in our firmware on the IB:
+Then define the same constants as in our firmware on the DevBoard:
 
 ```python
 S_OK: int = 0xaa
