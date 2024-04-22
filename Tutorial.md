@@ -628,4 +628,4 @@ You now know how to:
 - threading
   - locks
 
-Continue to [Quiz](https://github.com/ECE-196/Imagination/wiki/Quiz).
+Continue to [Quiz](https://github.com/ECE-196/ControlWithPython/wiki/Quiz).
