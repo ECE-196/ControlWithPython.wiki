@@ -196,6 +196,7 @@ Let's try sending the byte `0x1` and see what happens:
 ```python
 with Serial('/your/port', 9600) as ser:
     ser.write(bytes([0x1]))
+    input() # keep port open to see the LED turn on
 ```
 
 The LED should turn on!
@@ -211,7 +212,7 @@ Validation is an important consideration when developing communication systems. 
 Let's create two more constants at the top of our file:
 
 ```c
-const int LED{14};
+const int LED{17};
 
 // add these
 const int S_OK{0xaa};
